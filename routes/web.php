@@ -21,6 +21,6 @@ Route::get('user', Index::class)->middleware('auth')->name('index');
 Route::get('user/edit{id}', Edit::class)->middleware('auth')->name('user.edit');
 //Route::get('create', ::class)->middleware('auth')->name('create');//   
 
-Route::get('index/produtos',ProdutosIndex::class)->name('produtoindex');
-Route::get('edit/{id}', ProdutosEdit::class)->name('produto.edit');
-Route::get('movimentacao/{id}', Create::class)->name('movimentacao');
+Route::get('index/produtos',ProdutosIndex::class)->middleware('auth')->name('produtoindex');
+Route::get('edit/{id}', ProdutosEdit::class)->middleware('auth')->name('produto.edit');
+Route::get('movimentacao', Create::class)->middleware('auth')->name('movimentacao');

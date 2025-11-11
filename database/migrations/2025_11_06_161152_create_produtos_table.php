@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('name',20)->nullable();
             $table->decimal('valor', 10,2)->nullable();
             $table->integer('quantidade')->nullable();
+            $table->integer('quantidade_minima')->nullable();
             $table->timestamps();
         });
     }

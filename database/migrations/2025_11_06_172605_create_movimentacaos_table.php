@@ -16,8 +16,8 @@ return new class extends Migration
             $table->bigInteger('produto_id')->unsigned();
             $table->string('tipo')->nullable(false);
             $table->integer('quantidade')->nullable(false);
-            $table->date_format('data_movimentacao')->nullable(false);
-            $table->foreign('produtoId')->references('id')->on('movimentacoes');
+            $table->date('data_movimentacao')->nullable(false);
+            $table->foreign('produto_id')->references('id')->on('produtos');
             $table->timestamps();
         });
     }

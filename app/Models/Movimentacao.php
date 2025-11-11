@@ -9,10 +9,15 @@ class Movimentacao extends Model
 {
     use HasFactory;
 
-    protected $fillable =[
+    protected $fillable = [
         'produto_id',
         'tipo',
         'quantidade',
         'data_movimentacao'
     ];
+
+    public function produto()
+    {
+        return $this->belongsTo(Produtos::class); // referencia
+    }
 }
